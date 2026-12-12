@@ -5,16 +5,17 @@ import MapPin from './MapPin.jsx'
 
 const LIVE_LABEL = 'Found on the web today, not verified. Confirm with the office named.'
 const NONE = 'No local sources found'
+const RANK = ['Best match', 'Second match', 'Third match']
 
-function SourceChips({ ids, sources }) {
+function Cite({ ids, sources }) {
   if (!ids || !ids.length) return null
   const byId = Object.fromEntries((sources || []).map(source => [source.id, source]))
+  const found = ids.filter(id => byId[id])
+  if (!found.length) return null
   return (
-    <span className="chips">
-      {ids.filter(id => byId[id]).map(id => (
-        <a key={id} className="chip" href={byId[id].url} target="_blank" rel="noopener noreferrer" title={byId[id].title}>
-          {id}
-        </a>
+    <span className="cite">
+      {found.map(id => (
+        <a key={id} href={byId[id].url} target="_blank" rel="noopener noreferrer" title={byId[id].title}>{id}</a>
       ))}
     </span>
   )
@@ -25,66 +26,130 @@ function asText(value) {
   return value || ''
 }
 
-function Card({ match, sources, gardenLibrary, scenario, onScenario }) {
+function Said({ text }) {
+  if (!text || text.startsWith(NONE)) return <span className="missing">{text || NONE}</span>
+  return text
+}
+
+// The bold element: where this property lands on the 0 to 100 band scale.
+function BandScale({ score, band, bands }) {
+  const ordered = [...(bands || [])].sort((a, b) => a.min - b.min)
+  const parts = ordered.map((item, index) => {
+    const end = index + 1 < ordered.length ? ordered[index + 1].min : 100
+    return { ...item, width: end - item.min }
+  })
+
+  return (
+    <div className="scale">
+      <div className="scale-verdict">
+        <strong>{score} out of 100</strong>
+        <span>{band?.label}</span>
+      </div>
+      {parts.length > 0 && (
+        <>
+          <div className="scale-track" role="img" aria-label={`Score ${score} out of 100, in the ${band?.label} range`}>
+            {parts.map(part => (
+              <div key={part.label} className={`scale-band ${part.label === band?.label ? 'current' : ''}`} style={{ width: `${part.width}%` }} />
+            ))}
+            <div className="scale-mark" style={{ left: `${score}%` }} />
+          </div>
+          <div className="scale-labels" aria-hidden="true">
+            {parts.map(part => (
+              <span key={part.label} className={part.label === band?.label ? 'current' : ''} style={{ width: `${part.width}%` }}>{part.label}</span>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+function Match({ match, index, sources, gardenLibrary, scenario, onScenario }) {
   const ids = match.source_ids
   return (
-    <article className="match-card">
-      <span className="score-pill">{match.score} points</span>
-      <h3>{match.name}</h3>
-      <p className="asset">{match.asset}</p>
-
-      <div className="label">Could become</div>
-      <p>{match.new_use || NONE}</p>
-
-      <div className="label">What the city says</div>
-      <p>{match.city_context || NONE} <SourceChips ids={ids} sources={sources} /></p>
-
-      <div className="label">Who to call</div>
-      <p>{match.who_to_call || NONE} <SourceChips ids={ids} sources={sources} /></p>
-
-      <div className="label">Good for the neighborhood</div>
-      <p>{match.community_benefit}</p>
-
-      <div className="label">Ways it could earn</div>
-      <p>{asText(match.revenue_model)}</p>
-
-      <div className="label">Partners</div>
-      {(match.partners || []).length ? (
-        <ul className="partners">
-          {match.partners.map(partner => (
-            <li key={partner.name}>
-              {partner.url
-                ? <a href={partner.url} target="_blank" rel="noopener noreferrer">{partner.name}</a>
-                : <strong>{partner.name}</strong>}
-              {': '}{partner.why} <SourceChips ids={partner.source_ids} sources={sources} />
-            </li>
-          ))}
-        </ul>
-      ) : <p>{NONE}</p>}
-
-      <div className="label">Next step</div>
-      <p>{match.next_step}</p>
-
-      <div className="label">Other ideas</div>
-      <p>{asText(match.other_uses)}</p>
-
-      <div className="label">What we know so far</div>
-      <div className="chips">
-        {(match.evidence || []).map(item => item.source
-          ? <a key={item.text} className="chip" href={item.source} target="_blank" rel="noopener noreferrer">{item.text}</a>
-          : <span key={item.text} className="chip plain">{item.text}</span>)}
+    <article className="match">
+      <div className="match-side">
+        <p className="rank">{RANK[index] || 'Match'}</p>
+        <h3>{match.name}</h3>
+        <p className="asset">Today: {match.asset}</p>
+        <div className="mini">
+          <div className="mini-row"><span>Fit score</span><b>{match.score}</b></div>
+          <div className="mini-track"><div className="mini-fill" style={{ width: `${match.score}%` }} /></div>
+        </div>
       </div>
 
-      {match.is_lawn && gardenLibrary && (
-        <p className="foot-links"><a href={gardenLibrary} target="_blank" rel="noopener noreferrer">Garden library</a></p>
-      )}
+      <div className="match-main">
+        <h4 className="ask">What could it become?</h4>
+        <p className="become">{match.new_use || NONE}</p>
 
-      <Calculator match={match} value={scenario} onChange={onScenario} />
+        <div className="call">
+          <h4 className="ask">Who do I call?</h4>
+          <p><Said text={match.who_to_call} /><Cite ids={ids} sources={sources} /></p>
+        </div>
+
+        <div className="city">
+          <h4 className="ask">What does the city say?</h4>
+          <p><Said text={match.city_context} /><Cite ids={ids} sources={sources} /></p>
+        </div>
+
+        <dl className="details">
+          <div>
+            <dt>Next step</dt>
+            <dd>{match.next_step}</dd>
+          </div>
+          <div>
+            <dt>Good for the neighborhood</dt>
+            <dd>{match.community_benefit}</dd>
+          </div>
+          <div>
+            <dt>Groups that can help</dt>
+            <dd>
+              {(match.partners || []).length ? (
+                <ul>
+                  {match.partners.map(partner => (
+                    <li key={partner.name}>
+                      {partner.url
+                        ? <a href={partner.url} target="_blank" rel="noopener noreferrer">{partner.name}</a>
+                        : <strong>{partner.name}</strong>}
+                      {'. '}{partner.why}<Cite ids={partner.source_ids} sources={sources} />
+                    </li>
+                  ))}
+                </ul>
+              ) : <span className="missing">{NONE}</span>}
+            </dd>
+          </div>
+          <div>
+            <dt>Ways it could earn</dt>
+            <dd>{asText(match.revenue_model)}</dd>
+          </div>
+          <div className="no-print">
+            <dt>Other ideas</dt>
+            <dd>{asText(match.other_uses)}</dd>
+          </div>
+          <div>
+            <dt>What we know so far</dt>
+            <dd>
+              {(match.evidence || []).map(item => (
+                <p key={item.text} style={{ margin: 0 }}>
+                  {item.source
+                    ? <a href={item.source} target="_blank" rel="noopener noreferrer">{item.text}</a>
+                    : item.text}
+                </p>
+              ))}
+              {match.is_lawn && gardenLibrary && (
+                <a className="garden no-print" href={gardenLibrary} target="_blank" rel="noopener noreferrer">Borrow tools from the garden library</a>
+              )}
+            </dd>
+          </div>
+        </dl>
+
+        <Calculator match={match} value={scenario} onChange={onScenario} />
+      </div>
     </article>
   )
 }
 
-export default function Report({ reportId, record: givenRecord, onNewScan }) {
+export default function Report({ reportId, record: givenRecord, bands, onNewScan }) {
   const [record, setRecord] = useState(givenRecord || null)
   const [error, setError] = useState('')
   const [saveState, setSaveState] = useState('')
@@ -93,13 +158,20 @@ export default function Report({ reportId, record: givenRecord, onNewScan }) {
 
   useEffect(() => {
     if (!reportId) return
-    api.getReport(reportId).then(setRecord).catch(() => setError('This saved report was not found. It may have been deleted.'))
+    api.getReport(reportId).then(setRecord).catch(() => setError('This report is not on this computer anymore. It may have been deleted.'))
   }, [reportId])
 
   useEffect(() => () => clearTimeout(saveTimer.current), [])
 
-  if (error) return <p className="notice">{error} <a href="#/reports">See saved reports</a></p>
-  if (!record) return <p className="muted">Loading report...</p>
+  if (error) {
+    return (
+      <div className="empty">
+        <p>{error}</p>
+        <a className="btn btn-quiet" href="#/reports">See saved reports</a>
+      </div>
+    )
+  }
+  if (!record) return <p className="soft">Opening report...</p>
 
   const { report } = record
   const scenario = record.scenario || {}
@@ -108,12 +180,12 @@ export default function Report({ reportId, record: givenRecord, onNewScan }) {
     const next = { ...scenario, [featureId]: block }
     setRecord(prev => ({ ...prev, scenario: next }))
     if (!record.id) return
-    setSaveState('Saving...')
+    setSaveState('Saving your numbers...')
     clearTimeout(saveTimer.current)
     saveTimer.current = setTimeout(() => {
       api.saveScenario(record.id, next)
-        .then(() => setSaveState('Numbers saved'))
-        .catch(err => setSaveState(`Not saved: ${err.message}`))
+        .then(() => setSaveState('Numbers saved with this report'))
+        .catch(err => setSaveState(`Numbers not saved: ${err.message}`))
     }, 700)
   }
 
@@ -124,63 +196,72 @@ export default function Report({ reportId, record: givenRecord, onNewScan }) {
   }
 
   const prop = report.property || {}
-  const created = record.created_at ? new Date(record.created_at).toLocaleString() : null
+  const where = [prop.address, prop.neighborhood, prop.npu && `NPU ${prop.npu}`].filter(Boolean).join(', ')
+  const made = record.created_at
+    ? new Date(record.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+    : null
 
   return (
-    <section className="report">
-      {record.savedDemo && <p className="saved-note">Saved run from earlier today</p>}
-      <div className="report-head">
-        <div>
-          <p className="kicker">SONA SCAN report{created ? ` | ${created}` : ''}</p>
-          <h2>{prop.name || 'Your property'}</h2>
-          <p>{[prop.address, prop.neighborhood, prop.npu && `NPU ${prop.npu}`].filter(Boolean).join(' | ')}</p>
-          {report.live
-            ? <p className="notice">{LIVE_LABEL}</p>
-            : report.live_note && <p className="notice">{report.live_note}</p>}
+    <section>
+      {record.savedDemo && <p className="saved-flag">Saved run from earlier today</p>}
+
+      <header className="board">
+        <div className="board-head">
+          <div>
+            <p className="board-kind">SONA SCAN report{prop.property_type && prop.property_type !== 'Other' ? `: ${prop.property_type.toLowerCase()}` : ''}</p>
+            <h1>{prop.name || 'Your property'}</h1>
+            {where && <p className="board-where">{where}</p>}
+          </div>
+          {made && <p className="board-date">Made {made}</p>}
         </div>
-        <div className="score-lockup">
-          <span className="big-score">{report.property_score}</span>
-          <span className="band">{report.band?.label}</span>
-        </div>
-      </div>
-      <p className="advice">{report.band?.advice}</p>
+        <BandScale score={report.property_score} band={report.band} bands={bands} />
+        <p className="board-advice">{report.band?.advice}</p>
+      </header>
+
+      {report.live
+        ? <p className="web-note">{LIVE_LABEL}</p>
+        : <p className="web-note off">{report.live_note || 'Live search unavailable'}. This report uses our rules table only.</p>}
 
       <MapPin lat={prop.lat} lng={prop.lng} />
 
-      <div className="match-grid">
-        {report.matches.map(match => (
-          <Card
-            key={match.feature_id}
-            match={match}
-            sources={report.sources}
-            gardenLibrary={report.garden_library}
-            scenario={scenario[match.feature_id]}
-            onScenario={block => updateScenario(match.feature_id, block)}
-          />
-        ))}
+      <div className="matches-head">
+        <h2>Your 3 spaces, best first</h2>
+        <p className="save-state" aria-live="polite">{saveState}</p>
       </div>
-      {saveState && <p className="muted save-state">{saveState}</p>}
+      {report.matches.map((match, index) => (
+        <Match
+          key={match.feature_id}
+          match={match}
+          index={index}
+          sources={report.sources}
+          gardenLibrary={report.garden_library}
+          scenario={scenario[match.feature_id]}
+          onScenario={block => updateScenario(match.feature_id, block)}
+        />
+      ))}
 
-      <div className="sources">
-        <h3>Sources</h3>
+      <section className="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Where this came from</h2>
         {report.sources?.length
           ? <ol>{report.sources.map(source => (
               <li key={source.id} id={source.id}>
-                <strong>{source.id}</strong>{' '}
-                <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
-                <span className="print-url"> {source.url}</span>
+                <b>{source.id}</b>
+                <span>
+                  <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
+                  <span className="print-url"> {source.url}</span>
+                </span>
               </li>
             ))}</ol>
-          : <p>No live sources found.</p>}
-      </div>
+          : <p className="soft">No city pages were found for this report.</p>}
+      </section>
 
-      <p className="notice">{report.disclaimer}</p>
+      <p className="fine-print">{report.disclaimer}</p>
 
       <div className="actions">
-        <button className="outline" type="button" onClick={() => window.print()}>Print report</button>
-        {record.id && <button className="outline" type="button" onClick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</button>}
-        <button className="outline" type="button" onClick={onNewScan}>New scan</button>
-        <a className="button primary" href={report.calendly} target="_blank" rel="noopener noreferrer">Book a Property Intelligence session</a>
+        <button className="btn btn-quiet" type="button" onClick={() => window.print()}>Print report</button>
+        {record.id && <button className="btn btn-quiet" type="button" onClick={copyLink}>{copied ? 'Link copied' : 'Copy link'}</button>}
+        <button className="btn btn-quiet" type="button" onClick={onNewScan}>Start a new report</button>
+        <a className="btn btn-primary" href={report.calendly} target="_blank" rel="noopener noreferrer">Book a Property Intelligence session</a>
       </div>
     </section>
   )

@@ -8,3 +8,9 @@ __pycache__/
 sona_scan/logs/
 sona_scan/reports/
 sona_scan_ui/node_modules/
+sona_scan_v2/logs/
+sona_scan_v2/reports/
+sona_scan_v1/logs/
+sona_scan_v1/reports/
+sona_scan/cache/
+sona_scan_ui_v2/node_modules/

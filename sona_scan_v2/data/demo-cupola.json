@@ -1,0 +1,16 @@
+{
+  "_status": "DRAFT: replace address, neighborhood, NPU, size and lat/lng with the real Cupola Building details before the demo.",
+  "name": "Cupola Building",
+  "address": "REPLACE WITH STREET ADDRESS, Atlanta, GA",
+  "neighborhood": "REPLACE WITH NEIGHBORHOOD",
+  "npu": "REPLACE WITH NPU LETTER",
+  "property_type": "Historic building",
+  "total_size": "REPLACE WITH SIZE, e.g. square feet or acres",
+  "lat": null,
+  "lng": null,
+  "picked_features": [
+    {"id": "lawn", "answers": {"size": "typical", "street_access": "yes", "unused_weekdays": "yes", "needs_repair": "no", "water_power": "yes", "full_sun": "yes"}},
+    {"id": "hall", "answers": {"size": "large", "street_access": "no", "unused_weekdays": "yes", "needs_repair": "no", "accessible": "yes"}},
+    {"id": "kitchen", "answers": {"size": "typical", "street_access": "no", "unused_weekdays": "yes", "needs_repair": "no", "commercial_equipment": "no", "accessible": "yes"}}
+  ]
+}

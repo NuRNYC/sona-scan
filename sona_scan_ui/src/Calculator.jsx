@@ -61,14 +61,14 @@ export default function Calculator({ match, value, onChange }) {
   }
 
   return (
-    <div className="calculator">
-      <button type="button" className="link-button no-print" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {open ? 'Hide' : 'Try'} the revenue calculator
+    <div className="calc">
+      <button type="button" className="text-btn no-print" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? 'Hide the money calculator' : 'What could it earn? Try your own numbers'}
       </button>
 
       {open && (
         <div className="calc-body no-print">
-          <p className="calc-help">Type your own numbers. We have no local price data yet, so nothing is filled in for you.</p>
+          <p className="calc-help">We have no local price data yet, so nothing is filled in. Type what you think you could charge.</p>
           <table>
             <thead>
               <tr><th>Way to earn</th><th>How many</th><th>Price each ($)</th><th>Times a year</th></tr>
@@ -95,12 +95,12 @@ export default function Calculator({ match, value, onChange }) {
 
       {result.filled > 0 && (
         <div className="calc-result">
-          <div className="label">Modeled scenario</div>
-          <p>
-            About <strong>{money.format(result.income)}</strong> a year before costs
-            {block.costs != null && <>, <strong>{money.format(result.net)}</strong> after costs</>}.
+          <h4 className="ask">Modeled scenario</h4>
+          <p className="sum">
+            About {money.format(result.income)} a year before costs
+            {block.costs != null && <>, {money.format(result.net)} after costs</>}.
           </p>
-          <p className="calc-note">Built only from the numbers you typed. Not a forecast or financial advice.</p>
+          <p className="fine">Built only from the numbers you typed. Not a forecast or financial advice.</p>
         </div>
       )}
     </div>

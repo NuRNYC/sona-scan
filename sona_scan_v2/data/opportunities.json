@@ -1,0 +1,255 @@
+{
+  "meta": {
+    "name": "SONA SCAN",
+    "by": "Sona Flora Studios",
+    "version": "0.1-draft",
+    "status": "DRAFT: drafted by Claude Code on 2026-12-12. Review every partner, base score and link before the demo."
+  },
+  "calendly": "https://calendly.com/REPLACE-WITH-SONA-FLORA-LINK",
+  "garden_library": "https://REPLACE-WITH-GARDEN-LIBRARY-LINK",
+  "property_types": [
+    "Church or faith building",
+    "Small rental property",
+    "Neighborhood lot",
+    "Community center",
+    "School",
+    "Storefront",
+    "Historic building",
+    "Other"
+  ],
+  "features": [
+    {
+      "id": "lawn",
+      "name": "Lawn or open green space",
+      "asset": "Grass that gets mowed and not much else.",
+      "is_lawn": true,
+      "base": 60,
+      "top_use": "Community garden with rented beds",
+      "other_uses": ["Pollinator garden", "Outdoor classroom", "Small market or pop-up events"],
+      "revenue_types": ["Garden bed rental fees", "Event rental", "Program grants"],
+      "community_benefit": "Fresh food close to home and a reason for neighbors to meet.",
+      "partners": [
+        {"name": "Georgia Organics", "why": "Statewide group that supports community and school gardens.", "url": "https://georgiaorganics.org"},
+        {"name": "Trees Atlanta", "why": "Plants and cares for trees across the city.", "url": "https://www.treesatlanta.org"}
+      ],
+      "evidence": [
+        {"text": "No hard data found yet for gardens on this kind of site in Atlanta.", "source": null}
+      ],
+      "next_step": "Ask the city what the zoning allows for growing and selling food on this lot, and test the soil."
+    },
+    {
+      "id": "parking_lot",
+      "name": "Parking lot",
+      "asset": "A lot that sits empty most days of the week.",
+      "is_lawn": false,
+      "base": 55,
+      "top_use": "Weekend market or food truck pad",
+      "other_uses": ["Shared parking for nearby businesses", "Outdoor events", "Bike and scooter parking"],
+      "revenue_types": ["Vendor fees", "Parking lease", "Event rental"],
+      "community_benefit": "Brings foot traffic and small business activity to the block.",
+      "partners": [],
+      "evidence": [
+        {"text": "No hard data found yet for markets on church or community lots in Atlanta.", "source": null}
+      ],
+      "next_step": "Ask the city what permits a recurring market or food truck needs at this address."
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "asset": "A full kitchen used a few times a year.",
+      "is_lawn": false,
+      "base": 65,
+      "top_use": "Shared kitchen for small food businesses",
+      "other_uses": ["Cooking classes", "Meal program for neighbors", "Caterer rental"],
+      "revenue_types": ["Hourly kitchen rental", "Class fees", "Program grants"],
+      "community_benefit": "Helps local cooks start a business without building their own kitchen.",
+      "partners": [
+        {"name": "Atlanta Community Food Bank", "why": "Works with local groups that serve meals and food.", "url": "https://www.acfb.org"}
+      ],
+      "evidence": [
+        {"text": "No hard data found yet on shared kitchen demand in Atlanta.", "source": null}
+      ],
+      "next_step": "Ask the county health department what a shared kitchen needs to be approved."
+    },
+    {
+      "id": "hall",
+      "name": "Large hall or event room",
+      "asset": "A big room that is busy one day and empty six.",
+      "is_lawn": false,
+      "base": 60,
+      "top_use": "Rentable space for events and meetings",
+      "other_uses": ["After-school program", "Fitness or dance classes", "Voting site or public meetings"],
+      "revenue_types": ["Event rental", "Program fees", "Long-term lease to a nonprofit"],
+      "community_benefit": "Gives neighbors an affordable place to gather.",
+      "partners": [],
+      "evidence": [
+        {"text": "No hard data found yet on event space demand in this neighborhood.", "source": null}
+      ],
+      "next_step": "Ask the city what the building is approved for and how many people it can hold."
+    },
+    {
+      "id": "small_rooms",
+      "name": "Classrooms or small rooms",
+      "asset": "Rooms that hold boxes or sit locked during the week.",
+      "is_lawn": false,
+      "base": 55,
+      "top_use": "Low-cost offices for nonprofits",
+      "other_uses": ["Tutoring rooms", "Child care", "Shared workspace"],
+      "revenue_types": ["Monthly room rental", "Program fees"],
+      "community_benefit": "Keeps local services close to the people who use them.",
+      "partners": [],
+      "evidence": [
+        {"text": "No hard data found yet on office demand from Atlanta nonprofits.", "source": null}
+      ],
+      "next_step": "Ask the city whether office or child care use is allowed in this building."
+    },
+    {
+      "id": "storefront",
+      "name": "Street-facing room or storefront",
+      "asset": "Space on the street with windows nobody uses.",
+      "is_lawn": false,
+      "base": 60,
+      "top_use": "Pop-up shop for local makers",
+      "other_uses": ["Gallery", "Community info center", "Small cafe"],
+      "revenue_types": ["Short-term rental", "Sales share", "Lease"],
+      "community_benefit": "Adds life to the street and a first step for new businesses.",
+      "partners": [
+        {"name": "Invest Atlanta", "why": "The city's economic development agency with small business programs.", "url": "https://www.investatlanta.com"}
+      ],
+      "evidence": [
+        {"text": "No hard data found yet on storefront vacancy on this street.", "source": null}
+      ],
+      "next_step": "Ask the city what business uses the zoning allows on this street."
+    },
+    {
+      "id": "roof",
+      "name": "Flat roof",
+      "asset": "A roof that gets full sun and does nothing.",
+      "is_lawn": false,
+      "base": 45,
+      "top_use": "Solar panels",
+      "other_uses": ["Rooftop garden", "Rainwater collection"],
+      "revenue_types": ["Lower power bills", "Solar lease", "Program grants"],
+      "community_benefit": "Cleaner power and lower costs that free money for the mission.",
+      "partners": [],
+      "evidence": [
+        {"text": "No hard data found yet on solar programs for this kind of building in Atlanta.", "source": null}
+      ],
+      "next_step": "Have a roofer check the roof can hold panels, then ask the city about solar permits."
+    },
+    {
+      "id": "basement",
+      "name": "Basement or storage space",
+      "asset": "Space full of old furniture and holiday decorations.",
+      "is_lawn": false,
+      "base": 40,
+      "top_use": "Food pantry or clothing closet",
+      "other_uses": ["Shared tool library", "Storage rental for local groups"],
+      "revenue_types": ["Storage rental", "Program grants"],
+      "community_benefit": "Gets food and supplies to neighbors who need them.",
+      "partners": [
+        {"name": "Atlanta Community Food Bank", "why": "Supplies partner pantries run by local groups.", "url": "https://www.acfb.org"}
+      ],
+      "evidence": [
+        {"text": "No hard data found yet on pantry need near this address.", "source": null}
+      ],
+      "next_step": "Check the space is dry, safe and has a second way out, then ask the city what it can be used for."
+    },
+    {
+      "id": "vacant_lot",
+      "name": "Vacant lot",
+      "asset": "A lot with no building that costs money to keep.",
+      "is_lawn": true,
+      "base": 50,
+      "top_use": "Small homes people can afford",
+      "other_uses": ["Pocket park", "Urban farm", "Community garden"],
+      "revenue_types": ["Ground lease", "Home sales or rent", "Program grants"],
+      "community_benefit": "More homes neighbors can afford, or green space where there is little.",
+      "partners": [
+        {"name": "Atlanta Housing", "why": "The city's housing authority, which works on affordable homes.", "url": "https://www.atlantahousing.org"},
+        {"name": "Park Pride", "why": "Helps neighborhoods plan and improve parks.", "url": "https://parkpride.org"}
+      ],
+      "evidence": [
+        {"text": "No hard data found yet on what this lot is zoned for.", "source": null}
+      ],
+      "next_step": "Look up the lot's zoning and ask your NPU what the neighborhood wants there."
+    }
+  ],
+  "scoring": {
+    "min": 0,
+    "max": 100,
+    "modifiers": [
+      {
+        "id": "size",
+        "question": "How big is this space?",
+        "type": "size",
+        "applies_to": "all",
+        "options": {"large": 10, "typical": 0, "small": -10},
+        "default": "typical"
+      },
+      {
+        "id": "street_access",
+        "question": "Can people get to it from the street without walking through the rest of the building?",
+        "type": "yes_no",
+        "applies_to": "all",
+        "options": {"yes": 8, "no": 0},
+        "default": "no"
+      },
+      {
+        "id": "unused_weekdays",
+        "question": "Is it empty most weekdays?",
+        "type": "yes_no",
+        "applies_to": "all",
+        "options": {"yes": 8, "no": 0},
+        "default": "no"
+      },
+      {
+        "id": "needs_repair",
+        "question": "Does it need big repairs before anyone can use it?",
+        "type": "yes_no",
+        "applies_to": "all",
+        "options": {"yes": -15, "no": 0},
+        "default": "no"
+      },
+      {
+        "id": "water_power",
+        "question": "Is there water and power on site?",
+        "type": "yes_no",
+        "applies_to": ["lawn", "parking_lot", "vacant_lot", "roof"],
+        "options": {"yes": 6, "no": 0},
+        "default": "no"
+      },
+      {
+        "id": "full_sun",
+        "question": "Does it get full sun most of the day?",
+        "type": "yes_no",
+        "applies_to": ["lawn", "roof", "vacant_lot"],
+        "options": {"yes": 8, "no": 0},
+        "default": "no"
+      },
+      {
+        "id": "commercial_equipment",
+        "question": "Does it have commercial equipment, like a hood and big sinks?",
+        "type": "yes_no",
+        "applies_to": ["kitchen"],
+        "options": {"yes": 12, "no": 0},
+        "default": "no"
+      },
+      {
+        "id": "accessible",
+        "question": "Can someone in a wheelchair get in?",
+        "type": "yes_no",
+        "applies_to": ["hall", "small_rooms", "storefront", "kitchen", "basement"],
+        "options": {"yes": 6, "no": 0},
+        "default": "no"
+      }
+    ],
+    "bands": [
+      {"min": 75, "label": "Strong opportunity", "advice": "This space is ready for a new use. Call the city office named below and start the conversation."},
+      {"min": 55, "label": "Worth exploring", "advice": "Good potential. Check what the city allows and talk to one partner before you decide."},
+      {"min": 35, "label": "Possible with work", "advice": "There is a path, but fix the basics first: repairs, access, water or power."},
+      {"min": 0, "label": "Early stage", "advice": "Not ready yet. Start by learning what the city allows here and what neighbors need."}
+    ],
+    "disclaimer": "SONA SCAN is a starting point, not legal, zoning or financial advice. Scores come from a simple rules table, not an inspection. Confirm what the city allows with the office named before you make plans or spend money."
+  }
+}

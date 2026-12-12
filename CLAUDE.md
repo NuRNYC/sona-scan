@@ -51,6 +51,7 @@ If Tavily or Claude fails, the report still shows the rules-only version with a 
 - `sona_scan/calllog.py`: Tavily call log, `sona_scan/logs/tavily_calls.jsonl`, viewable at `/api/calls?minutes=10`
 - `sona_scan_ui/`: the v2 React front end
 - `sona_scan_v1/`: frozen copy of the working v1 package (backup, do not edit)
+- `sona_scan_v2/` and `sona_scan_ui_v2/`: frozen copy of v2 with the redesign, taken before v3 work (backup, do not edit). Run alone: `uv run uvicorn sona_scan_v2.app:app --port 8002`
 
 ## Scoring (source of truth is `scoring` in opportunities.json)
 - Feature score = feature `base` + modifier points from the user's answers, clamped 0 to 100

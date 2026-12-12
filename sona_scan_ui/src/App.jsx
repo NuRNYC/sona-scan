@@ -15,15 +15,14 @@ function Loading() {
     return () => timers.forEach(clearTimeout)
   }, [])
   return (
-    <section className="loading">
+    <section className="loading" aria-live="polite">
       <h2>Reading your property</h2>
-      <div className="steps">
+      <ol>
         {STEPS.map((step, index) => (
-          <div key={step} className={`step ${index === active ? 'active' : ''} ${index < active ? 'done' : ''}`}>
-            {index + 1}. {step}
-          </div>
+          <li key={step} className={index === active ? 'active' : index < active ? 'done' : ''}>{step}</li>
         ))}
-      </div>
+      </ol>
+      <p className="soft small">This takes about 15 seconds.</p>
     </section>
   )
 }
@@ -96,17 +95,17 @@ export default function App() {
 
   let body
   if (loadError) {
-    body = <p className="notice">{loadError}</p>
+    body = <p className="error-line">{loadError}</p>
   } else if (!opportunities) {
-    body = <p className="muted">Loading...</p>
+    body = <p className="soft">Loading...</p>
   } else if (busy) {
     body = <Loading />
   } else if (route.name === 'reports') {
     body = <SavedReports />
   } else if (route.name === 'report') {
-    body = <Report key={route.id} reportId={route.id} onNewScan={newScan} />
+    body = <Report key={route.id} reportId={route.id} bands={opportunities.scoring.bands} onNewScan={newScan} />
   } else if (demoRecord) {
-    body = <Report record={demoRecord} onNewScan={newScan} />
+    body = <Report record={demoRecord} bands={opportunities.scoring.bands} onNewScan={newScan} />
   } else {
     body = (
       <PropertyForm
@@ -124,11 +123,14 @@ export default function App() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="#/" onClick={newScan}>SONA SCAN</a>
-        <nav>
-          <a href="#/" onClick={newScan}>New scan</a>
-          <a href="#/reports">Saved reports</a>
-          <a href="/" className="muted">Version 1</a>
+        <a className="wordmark" href="#/" onClick={newScan}>
+          <strong>SONA SCAN</strong>
+          <span>by Sona Flora Studios</span>
+        </a>
+        <nav aria-label="Main">
+          <a href="#/" onClick={newScan} aria-current={route.name === 'scan' ? 'page' : undefined}>New report</a>
+          <a href="#/reports" aria-current={route.name === 'reports' ? 'page' : undefined}>Saved reports</a>
+          <a href="/" className="quiet">Version 1</a>
         </nav>
       </header>
       <main>{body}</main>

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SONA SCAN | Atlanta hidden asset report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root { --ink:#1C1712; --green:#232D1A; --gold:#C6802B; --coral:#B8532E; --ivory:#F4E9D7; --rule:#e4dccd; --white:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--white); color:var(--ink); font-family:"DM Sans",sans-serif; }
+    header { border-bottom:1px solid var(--rule); padding:18px 32px; display:flex; justify-content:space-between; align-items:center; }
+    .brand { color:var(--green); font-family:"Cormorant Garamond",serif; font-size:28px; font-weight:700; letter-spacing:.08em; }
+    .tag { color:#70685e; font-size:12px; }
+    main { max-width:1120px; margin:auto; padding:38px 24px 70px; }
+    h1,h2,h3 { font-family:"Cormorant Garamond",serif; color:var(--green); margin-top:0; }
+    h1 { max-width:760px; font-size:48px; line-height:1.02; }
+    h2 { font-size:32px; }
+    h3 { font-size:25px; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .field { display:flex; flex-direction:column; gap:7px; }
+    label { font-size:13px; font-weight:700; }
+    input,select { width:100%; border:1px solid var(--rule); border-radius:8px; padding:12px 13px; font:inherit; color:var(--ink); background:white; }
+    .panel { border:1px solid var(--rule); border-radius:12px; padding:24px; margin:20px 0; }
+    button { border:0; border-radius:8px; padding:13px 18px; font:700 15px "DM Sans",sans-serif; cursor:pointer; }
+    .primary { background:var(--green); color:white; }
+    .secondary { background:var(--ivory); color:var(--ink); }
+    .outline { background:white; border:1px solid var(--rule); color:var(--ink); }
+    .demo-row { display:flex; justify-content:flex-end; margin-top:12px; }
+    .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .feature-card { text-align:left; border:1px solid var(--rule); background:white; min-height:112px; color:var(--ink); }
+    .feature-card.selected { border:2px solid var(--gold); background:#fffaf1; }
+    .feature-card:disabled { opacity:.48; cursor:not-allowed; }
+    .feature-name { display:block; font-size:15px; }
+    .feature-asset { display:block; margin-top:7px; font-size:12px; font-weight:400; color:#675f55; }
+    .modifier { border-top:1px solid var(--rule); padding:12px 0; }
+    .modifier:first-child { border-top:0; }
+    .toggle-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .toggle { display:inline-flex; align-items:center; gap:7px; }
+    .toggle input { width:auto; accent-color:var(--green); }
+    .analyze-row { display:flex; align-items:center; gap:14px; margin-top:18px; }
+    .count { color:#70685e; font-size:13px; }
+    #loading { display:none; margin:30px 0; }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .step { border:1px solid var(--rule); border-radius:8px; padding:14px; color:#777; }
+    .step.active { border-color:var(--gold); background:var(--ivory); color:var(--ink); }
+    #report { display:none; }
+    .report-head { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
+    .score-lockup { flex:0 0 190px; border-left:4px solid var(--gold); padding-left:18px; }
+    .big-score { font:700 66px "Cormorant Garamond",serif; line-height:.8; color:var(--green); }
+    .band { display:block; margin-top:12px; color:var(--coral); font-weight:700; }
+    #map { height:220px; border:1px solid var(--rule); border-radius:10px; margin:16px 0; }
+    .notice { background:var(--ivory); border-left:4px solid var(--gold); padding:12px 14px; font-size:13px; }
+    .match-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px; }
+    .match-card { border:1px solid var(--rule); border-radius:10px; padding:18px; break-inside:avoid; }
+    .match-card h3 { margin:7px 0 12px; }
+    .score-pill { display:inline-block; background:var(--green); color:white; border-radius:20px; padding:5px 9px; font-size:12px; }
+    .label { color:var(--coral); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+    .match-card p { font-size:13px; line-height:1.45; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; }
+    .chip { border:1px solid var(--rule); border-radius:20px; padding:5px 8px; font-size:11px; color:var(--ink); text-decoration:none; }
+    .sources { margin-top:24px; border-top:1px solid var(--rule); padding-top:16px; }
+    .source-item { font-size:12px; margin:7px 0; }
+    .source-item a { color:var(--green); }
+    .actions { display:flex; gap:10px; margin-top:20px; }
+    .saved-note { display:none; margin-bottom:12px; color:var(--coral); font-weight:700; }
+    .foot-links { margin-top:12px; }
+    .foot-links a { color:var(--green); }
+    @media (max-width:760px) {
+      header { padding:14px 18px; }
+      main { padding:24px 16px 50px; }
+      h1 { font-size:38px; }
+      .grid,.feature-grid,.match-grid { grid-template-columns:1fr; }
+      .steps { grid-template-columns:repeat(2,1fr); }
+      .report-head { flex-direction:column; }
+      .score-lockup { border-left:0; border-top:4px solid var(--gold); padding:14px 0 0; }
+    }
+    @media print {
+      @page { size:letter; margin:.45in; }
+      body { font-size:10px; }
+      header { padding:4px 0 8px; }
+      main { max-width:none; padding:0; }
+      #formSection,.actions,#map,.steps,#loading { display:none !important; }
+      #report { display:block !important; }
+      h1 { font-size:30px; }
+      h2 { font-size:23px; }
+      .match-grid { grid-template-columns:repeat(3,1fr); gap:7px; }
+      .match-card { padding:9px; font-size:9px; }
+      .match-card h3 { font-size:17px; }
+      .match-card p { font-size:9px; }
+      .sources { page-break-before:auto; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="brand">SONA SCAN</div><div class="tag">Atlanta hidden asset report</div></header>
+  <main>
+    <section id="formSection">
+      <h1>What could your empty space become, and who do you call?</h1>
+      <div class="panel">
+        <h2>1. Enter property</h2>
+        <div class="grid">
+          <div class="field"><label for="name">Property name</label><input id="name"></div>
+          <div class="field"><label for="address">Address</label><input id="address"></div>
+          <div class="field"><label for="neighborhood">Neighborhood</label><input id="neighborhood"></div>
+          <div class="field"><label for="npu">NPU</label><input id="npu"></div>
+          <div class="field"><label for="propertyType">Property type</label><select id="propertyType"></select></div>
+          <div class="field"><label for="size">Total size</label><input id="size"></div>
+        </div>
+        <input id="lat" type="hidden"><input id="lng" type="hidden">
+        <div class="demo-row"><button class="secondary" id="demoButton" type="button">Load demo: Cupola Building</button></div>
+      </div>
+      <div class="panel">
+        <h2>2. Scan your property</h2>
+        <div class="feature-grid" id="features"></div>
+        <div id="modifiers"></div>
+        <div class="analyze-row">
+          <button class="primary" id="analyzeButton" type="button">Analyze</button>
+          <span class="count" id="count">0 of 3 features selected</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="loading">
+      <h2>Reading your property</h2>
+      <div class="steps">
+        <div class="step active">1. Scoring</div>
+        <div class="step">2. Searching the web</div>
+        <div class="step">3. Reading city pages</div>
+        <div class="step">4. Writing recommendations</div>
+      </div>
+    </section>
+
+    <section id="report">
+      <div class="saved-note" id="savedNote">Saved run from earlier today</div>
+      <div class="report-head">
+        <div>
+          <h2 id="reportProperty"></h2>
+          <p id="reportAddress"></p>
+          <div id="liveNotice"></div>
+        </div>
+        <div class="score-lockup"><span class="big-score" id="propertyScore"></span><span class="band" id="bandLabel"></span></div>
+      </div>
+      <p id="bandAdvice"></p>
+      <div id="map"></div>
+      <div class="match-grid" id="matches"></div>
+      <div class="sources"><h3>Sources</h3><div id="sources"></div></div>
+      <p class="notice" id="disclaimer"></p>
+      <div class="actions">
+        <button class="outline" type="button" onclick="window.print()">Print report</button>
+        <a id="calendly" href="#" target="_blank" rel="noopener"><button class="primary" type="button">Book a Property Intelligence session</button></a>
+      </div>
+    </section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    let opportunities = null;
+    const selected = new Map();
+    let dPresses = 0;
+    let dTimer = null;
+
+    async function init() {
+      opportunities = await (await fetch('/data/opportunities.json')).json();
+      const select = document.getElementById('propertyType');
+      opportunities.property_types.forEach(type => select.add(new Option(type, type)));
+      document.getElementById('calendly').href = opportunities.calendly;
+      renderFeatures();
+    }
+
+    function renderFeatures() {
+      const box = document.getElementById('features');
+      box.innerHTML = '';
+      opportunities.features.forEach(feature => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'feature-card';
+        button.dataset.id = feature.id;
+        button.innerHTML = `<span class="feature-name">${feature.name}</span><span class="feature-asset">${feature.asset}</span>`;
+        button.onclick = () => toggleFeature(feature, button);
+        box.appendChild(button);
+      });
+    }
+
+    function toggleFeature(feature, button) {
+      if (selected.has(feature.id)) {
+        selected.delete(feature.id);
+        button.classList.remove('selected');
+      } else if (selected.size < 3) {
+        const answers = {};
+        opportunities.scoring.modifiers.forEach(mod => {
+          const applies = mod.applies_to === 'all' || mod.applies_to.includes(feature.id);
+          if (applies) answers[mod.id] = mod.default;
+        });
+        selected.set(feature.id, answers);
+        button.classList.add('selected');
+      }
+      updateCards();
+      renderModifiers();
+    }
+
+    function updateCards() {
+      document.querySelectorAll('.feature-card').forEach(card => {
+        card.disabled = selected.size === 3 && !selected.has(card.dataset.id);
+      });
+      document.getElementById('count').textContent = `${selected.size} of 3 features selected`;
+    }
+
+    function renderModifiers() {
+      const box = document.getElementById('modifiers');
+      box.innerHTML = '';
+      selected.forEach((answers, featureId) => {
+        const feature = opportunities.features.find(item => item.id === featureId);
+        const panel = document.createElement('div');
+        panel.className = 'panel';
+        panel.innerHTML = `<h3>${feature.name}</h3>`;
+        opportunities.scoring.modifiers.forEach(mod => {
+          if (mod.applies_to !== 'all' && !mod.applies_to.includes(featureId)) return;
+          const row = document.createElement('div');
+          row.className = 'modifier';
+          row.innerHTML = `<label>${mod.question}</label>`;
+          const toggleRow = document.createElement('div');
+          toggleRow.className = 'toggle-row';
+          const options = mod.type === 'size' ? ['large','typical','small'] : ['yes','no'];
+          options.forEach(option => {
+            const id = `${featureId}-${mod.id}-${option}`;
+            const label = document.createElement('label');
+            label.className = 'toggle';
+            label.innerHTML = `<input type="radio" name="${featureId}-${mod.id}" id="${id}" value="${option}" ${answers[mod.id] === option ? 'checked' : ''}> ${option === 'typical' ? 'Typical' : option[0].toUpperCase() + option.slice(1)}`;
+            label.querySelector('input').onchange = () => { answers[mod.id] = option; };
+            toggleRow.appendChild(label);
+          });
+          row.appendChild(toggleRow);
+          panel.appendChild(row);
+        });
+        box.appendChild(panel);
+      });
+    }
+
+    document.getElementById('demoButton').onclick = async () => {
+      const demo = await (await fetch('/data/demo-cupola.json')).json();
+      setProperty(demo);
+      selected.clear();
+      demo.picked_features.forEach(picked => {
+        const feature = opportunities.features.find(item => item.id === picked.id);
+        selected.set(picked.id, picked.answers);
+        const card = document.querySelector(`.feature-card[data-id="${picked.id}"]`);
+        if (card) card.classList.add('selected');
+      });
+      updateCards();
+      renderModifiers();
+    };
+
+    function setProperty(property) {
+      document.getElementById('name').value = property.name || '';
+      document.getElementById('address').value = property.address || '';
+      document.getElementById('neighborhood').value = property.neighborhood || '';
+      document.getElementById('npu').value = property.npu || '';
+      document.getElementById('propertyType').value = property.property_type || '';
+      document.getElementById('size').value = property.total_size || '';
+      document.getElementById('lat').value = property.lat || '';
+      document.getElementById('lng').value = property.lng || '';
+    }
+
+    async function analyze() {
+      if (selected.size !== 3) {
+        alert('Choose exactly 3 features.');
+        return;
+      }
+      const payload = {
+        name: document.getElementById('name').value,
+        address: document.getElementById('address').value,
+        neighborhood: document.getElementById('neighborhood').value,
+        npu: document.getElementById('npu').value,
+        property_type: document.getElementById('propertyType').value,
+        total_size: document.getElementById('size').value,
+        lat: document.getElementById('lat').value ? Number(document.getElementById('lat').value) : null,
+        lng: document.getElementById('lng').value ? Number(document.getElementById('lng').value) : null,
+        picked_features: [...selected].map(([id, answers]) => ({id, answers}))
+      };
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('report').style.display = 'none';
+      advanceLoading();
+      try {
+        const response = await fetch('/api/analyze', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+        if (!response.ok) throw new Error(await response.text());
+        const report = await response.json();
+        renderReport(report);
+      } catch (error) {
+        alert('The report could not be created. Please check the server.');
+      } finally {
+        document.getElementById('loading').style.display = 'none';
+      }
+    }
+
+    function advanceLoading() {
+      const steps = [...document.querySelectorAll('.step')];
+      steps.forEach((step, index) => setTimeout(() => {
+        steps.forEach(item => item.classList.remove('active'));
+        if (steps[index]) steps[index].classList.add('active');
+      }, index * 450));
+    }
+
+    document.getElementById('analyzeButton').onclick = analyze;
+
+    function sourceChips(ids) {
+      if (!ids || !ids.length) return '';
+      return `<div class="chips">${ids.map(id => `<a class="chip" href="#${id}">${id}</a>`).join('')}</div>`;
+    }
+
+    function renderReport(report) {
+      document.getElementById('savedNote').style.display = 'none';
+      document.getElementById('formSection').style.display = 'none';
+      document.getElementById('report').style.display = 'block';
+      document.getElementById('reportProperty').textContent = report.property.name || 'Your property';
+      document.getElementById('reportAddress').textContent = [report.property.address, report.property.neighborhood, report.property.npu].filter(Boolean).join(' | ');
+      document.getElementById('propertyScore').textContent = report.property_score;
+      document.getElementById('bandLabel').textContent = report.band.label;
+      document.getElementById('bandAdvice').textContent = report.band.advice;
+      document.getElementById('disclaimer').textContent = report.disclaimer;
+      document.getElementById('calendly').href = report.calendly;
+
+      const liveNotice = document.getElementById('liveNotice');
+      liveNotice.innerHTML = report.live ? '<p class="notice">Found on the web today, not verified. Confirm with the office named.</p>' : (report.live_note ? `<p class="notice">${report.live_note}</p>` : '');
+
+      const matchBox = document.getElementById('matches');
+      matchBox.innerHTML = report.matches.map(match => {
+        const evidence = (match.evidence || []).map(item => item.source ? `<a class="chip" href="${item.source}" target="_blank" rel="noopener">${item.text}</a>` : `<span class="chip">${item.text}</span>`).join('');
+        const partners = (match.partners || []).map(partner => `${partner.name}: ${partner.why}`).join('<br>');
+        const lawnLink = match.is_lawn ? `<div class="foot-links"><a href="${report.garden_library}" target="_blank" rel="noopener">Garden library</a></div>` : '';
+        return `<article class="match-card">
+          <span class="score-pill">${match.score} points</span>
+          <h3>${match.asset}</h3>
+          <div class="label">Could become</div><p>${match.new_use || 'No local sources found'} ${sourceChips(match.source_ids)}</p>
+          <div class="label">What the city says</div><p>${match.city_context || 'No local sources found'} ${sourceChips(match.source_ids)}</p>
+          <div class="label">Who to call</div><p>${match.who_to_call || 'No local sources found'} ${sourceChips(match.source_ids)}</p>
+          <div class="label">Benefit</div><p>${match.community_benefit}</p>
+          <div class="label">Revenue types</div><p>${(match.revenue_model || []).join(', ')}</p>
+          <div class="label">Partners</div><p>${partners || 'No local sources found'}</p>
+          <div class="label">Next step</div><p>${match.next_step}</p>
+          <div class="label">Other uses</div><p>${(match.other_uses || []).join(', ')}</p>
+          <div class="label">Table evidence</div><div class="chips">${evidence}</div>${lawnLink}
+        </article>`;
+      }).join('');
+
+      document.getElementById('sources').innerHTML = report.sources.length ? report.sources.map(source => `<p class="source-item" id="${source.id}"><strong>${source.id}</strong> <a href="${source.url}" target="_blank" rel="noopener">${source.title}</a></p>`).join('') : '<p class="source-item">No live sources found.</p>';
+      renderMap(report.property);
+      window.scrollTo(0,0);
+    }
+
+    let leafletMap = null;
+    function renderMap(property) {
+      const box = document.getElementById('map');
+      if (!property.lat || !property.lng) { box.style.display = 'none'; return; }
+      box.style.display = 'block';
+      setTimeout(() => {
+        if (leafletMap) leafletMap.remove();
+        leafletMap = L.map(box).setView([property.lat, property.lng], 16);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap'}).addTo(leafletMap);
+        L.marker([property.lat, property.lng]).addTo(leafletMap);
+      }, 0);
+    }
+
+    document.addEventListener('keydown', event => {
+      if (event.key.toLowerCase() !== 'd') return;
+      dPresses += 1;
+      clearTimeout(dTimer);
+      dTimer = setTimeout(() => dPresses = 0, 900);
+      if (dPresses === 3) loadSavedDemo();
+    });
+
+    async function loadSavedDemo() {
+      dPresses = 0;
+      try {
+        const report = await (await fetch('/data/demo-cache.json')).json();
+        document.getElementById('savedNote').style.display = 'block';
+        renderReport(report);
+      } catch (_) {}
+    }
+
+    init();
+  </script>
+</body>
+</html>
