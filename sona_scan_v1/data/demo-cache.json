@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "name": "SONA SCAN",
+    "by": "Sona Flora Studios"
+  },
+  "property": {
+    "_status": "DRAFT: replace address, neighborhood, NPU, size and lat/lng with the real Cupola Building details before the demo.",
+    "name": "Cupola Building",
+    "address": "REPLACE WITH STREET ADDRESS, Atlanta, GA",
+    "neighborhood": "REPLACE WITH NEIGHBORHOOD",
+    "npu": "REPLACE WITH NPU LETTER",
+    "property_type": "Historic building",
+    "total_size": "REPLACE WITH SIZE, e.g. square feet or acres",
+    "lat": null,
+    "lng": null,
+    "picked_features": [
+      {
+        "id": "lawn",
+        "answers": {
+          "size": "typical",
+          "street_access": "yes",
+          "unused_weekdays": "yes",
+          "needs_repair": "no",
+          "water_power": "yes",
+          "full_sun": "yes"
+        }
+      },
+      {
+        "id": "hall",
+        "answers": {
+          "size": "large",
+          "street_access": "no",
+          "unused_weekdays": "yes",
+          "needs_repair": "no",
+          "accessible": "yes"
+        }
+      },
+      {
+        "id": "kitchen",
+        "answers": {
+          "size": "typical",
+          "street_access": "no",
+          "unused_weekdays": "yes",
+          "needs_repair": "no",
+          "commercial_equipment": "no",
+          "accessible": "yes"
+        }
+      }
+    ]
+  },
+  "property_score": 84,
+  "band": {
+    "min": 75,
+    "label": "Strong opportunity",
+    "advice": "This space is ready for a new use. Call the city office named below and start the conversation."
+  },
+  "matches": [
+    {
+      "feature_id": "lawn",
+      "asset": "Grass that gets mowed and not much else.",
+      "name": "Lawn or open green space",
+      "score": 90,
+      "new_use": "Community garden with rented beds",
+      "other_uses": [
+        "Pollinator garden",
+        "Outdoor classroom",
+        "Small market or pop-up events"
+      ],
+      "revenue_model": [
+        "Garden bed rental fees",
+        "Event rental",
+        "Program grants"
+      ],
+      "community_benefit": "Fresh food close to home and a reason for neighbors to meet.",
+      "partners": [
+        {
+          "name": "Georgia Organics",
+          "why": "Statewide group that supports community and school gardens.",
+          "url": "https://georgiaorganics.org"
+        },
+        {
+          "name": "Trees Atlanta",
+          "why": "Plants and cares for trees across the city.",
+          "url": "https://www.treesatlanta.org"
+        }
+      ],
+      "evidence": [
+        {
+          "text": "No hard data found yet for gardens on this kind of site in Atlanta.",
+          "source": null
+        }
+      ],
+      "next_step": "Ask the city what the zoning allows for growing and selling food on this lot, and test the soil.",
+      "is_lawn": true
+    },
+    {
+      "feature_id": "hall",
+      "asset": "A big room that is busy one day and empty six.",
+      "name": "Large hall or event room",
+      "score": 84,
+      "new_use": "Rentable space for events and meetings",
+      "other_uses": [
+        "After-school program",
+        "Fitness or dance classes",
+        "Voting site or public meetings"
+      ],
+      "revenue_model": [
+        "Event rental",
+        "Program fees",
+        "Long-term lease to a nonprofit"
+      ],
+      "community_benefit": "Gives neighbors an affordable place to gather.",
+      "partners": [],
+      "evidence": [
+        {
+          "text": "No hard data found yet on event space demand in this neighborhood.",
+          "source": null
+        }
+      ],
+      "next_step": "Ask the city what the building is approved for and how many people it can hold.",
+      "is_lawn": false
+    },
+    {
+      "feature_id": "kitchen",
+      "asset": "A full kitchen used a few times a year.",
+      "name": "Kitchen",
+      "score": 79,
+      "new_use": "Shared kitchen for small food businesses",
+      "other_uses": [
+        "Cooking classes",
+        "Meal program for neighbors",
+        "Caterer rental"
+      ],
+      "revenue_model": [
+        "Hourly kitchen rental",
+        "Class fees",
+        "Program grants"
+      ],
+      "community_benefit": "Helps local cooks start a business without building their own kitchen.",
+      "partners": [
+        {
+          "name": "Atlanta Community Food Bank",
+          "why": "Works with local groups that serve meals and food.",
+          "url": "https://www.acfb.org"
+        }
+      ],
+      "evidence": [
+        {
+          "text": "No hard data found yet on shared kitchen demand in Atlanta.",
+          "source": null
+        }
+      ],
+      "next_step": "Ask the county health department what a shared kitchen needs to be approved.",
+      "is_lawn": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Neighborhood Planning Units | Atlanta, GA",
+      "url": "https://www.atlantaga.gov/npu",
+      "content": "# Neighborhood Planning Units\n## Atlanta is a city of neighborhoods\n* ICON Historic Home Info on Historic Districts\n* ICON UEZ Info on Business Districts (coming soon)\n* ICON OZD Info on Zoning (coming soon)\n* ICON Email Contact the NPU team\n* ICON NPU maps NPU Maps\n* ICON Map Zone Find Your NPU\n* ICON Presentation Meeting Present at an NPU meeting\n* Laptop mockup NPU Dashboard [...] \nCurrent Data and Stats on NPUs\n\n  Check out data on attendance, applications, and more\n\n  View the NPU Dashboard\n\nWhat is a Neighborhood Planning Unit? What is the NPU system?\n\nThe City of Atlanta is divided into twenty-five Neighborhood Planning Units (NPUs), which are citizen advisory councils that make recommendations to the Mayor and City Council on zoning, land use, and other planning-related matters. [...] If you know your address: Input your address and press enter on our interactive Property Info map (which contains a property's neighborhood, NPU, zoning classification, land use code, and more), linked here: gis.atlantaga.gov/propinfo\n\nIf you know your neighborhood: Browse our alphabetical list of neighborhoods with their corresponding NPU listed alongside, linked here: NPU by Neighborhood page"
+    },
+    {
+      "id": "S2",
+      "title": "Public Meetings | Atlanta City Council, GA",
+      "url": "https://citycouncil.atlantaga.gov/other/events/public-meetings",
+      "content": "Skip to page body Home Council Members Legislation Standing Committees Council Divisions Other How Do I...\n\n# Atlanta City Council, GA\n\nHome\n\nMenu\n\n# Public Meetings\n\nEvent dates for December 2026\n\n &lt; Previous Month\n\n## December 2026\n\n## Dec 2026\n\nNext Month &gt; \n\nSundayMondayTuesdayWednesdayThursdayFridaySaturday\n\n293012345\n\n6789 10\n\n10:00 AMTHE ZONING COMMITTEE\n\n1112\n\n13 14\n\n11:00 AMZoning Committee\n\n15 16\n\n10:00 AMTransportation Committee\n\n1:30 PMFinance/Executive Committee\n\n171819 [...] \n\n20 21\n\n8:00 AMRecess (No Meetings)\n\n22\n\n8:00 AMRecess (No Meetings)\n\n23\n\n8:00 AMRecess (No Meetings)\n\n24\n\n8:00 AMRecess (No Meetings)\n\n25\n\n8:00 AMRecess (No Meetings)\n\n26\n\n8:00 AMRecess (No Meetings)\n\n27\n\n8:00 AMRecess (No Meetings)\n\n28\n\n8:00 AMRecess (No Meetings)\n\n29\n\n8:00 AMRecess (No Meetings)\n\n30\n\n8:00 AMRecess (No Meetings)\n\n31\n\n8:00 AMRecess (No Meetings)\n\n12"
+    },
+    {
+      "id": "S3",
+      "title": "Zoning, Development, and Permitting Services | Atlanta, GA",
+      "url": "https://www.atlantaga.gov/government/departments/city-planning/zoning-development-and-permitting-services/-fsiteid-1",
+      "content": "# Zoning, Development, and Permitting Services\n## We Built this City\nFind Permit & Zoning info\n\n  Thinking about a project? Check here to see which permits you need, what they cost, and find answers to zoning questions\n\n  Visit permits.atlantaga.gov\n\nListen\n\n## You may be looking for something similar to zoning, development, and permitting services. Here are a few other resources:\n\nAdopted Codes and Ordinances [...] The City's adopted codes and ordinances are a critical piece of our zoning, development, and permitting services. Find more information and a link to MuniCode on the Ordinances & Regulations page.\n\nProposed changes to codes or ordinances\n\nStay up-to-date on proposed changes that may affect zoning, development, and permitting services on our Projects & Initiatives page.\n\nBoards, Commissions, Public Meetings [...] There are multiple Boards, Commissions, and Public Meetings associated with development in the City, like the Tree Conservation Commission, the Urban Design Commission, and the Board of Zoning Administration. For agendas, staff reports, meeting information, and more, visit our page Public Meetings, Boards, & Commissions.\n\nListen\n\nZoning Signage Photo HD\n\nPaper Plans OOB Photo HD\n\nBuildings Office Customer Response Photo HD"
+    },
+    {
+      "id": "S4",
+      "title": "AGENDA",
+      "url": "https://www.atlantaga.gov/home/showpublisheddocument/70148",
+      "content": "# NEW CASES\nAUGUST 6, 2026 6:00 P.M., CITY HALL, COUNCIL CHAMBERS, SECOND FLOOR\n604 Fayetteville Road and 755 Fayetteville Road SE, Atlanta, Georgia to the R-4 (Single Family Residential) and 735 Fayetteville Road SE, Atlanta, Georgia, to the O-I (Office Institutional) zoning districts upon annexation into the corporate limits of the City of Atlanta; and for other purposes. NPU O COUNCIL DISTRICT 5 NPU RECOMMENDATION: APPROVAL STAFF RECOMMENDATION: APPROVAL ZRB RECOMMENDATION: APPROVAL [...] AUGUST 6, 2026\nmap; adopting Chapter 20W of the Zoning Ordinance of the City of Atlanta; repealing conflicting laws; and for other purposes. NPU E COUNCIL DISTRICT 6 NPU RECOMMENDATION: APPROVAL CONDITIONAL STAFF RECOMMENDATION: APPROVAL ZRB RECOMMENDATION: APPROVAL [...] \n8. Z-26-45 An Ordinance by Councilmember Liliana Bakhtiari to zone property located at 2341 Glynn Drive SE Atlanta, Georgia, 30316, to the R-4 (Single Family Residential) zoning district; and for other purposes. NPU W COUNCIL DISTRICT 5 NPU RECOMMENDATION: APPROVAL STAFF RECOMMENDATION: FILE ZRB RECOMMENDATION: FILE"
+    },
+    {
+      "id": "S5",
+      "title": "Neighborhood Planning Units | Atlanta, GA",
+      "url": "https://www.atlantaga.gov?navid=739",
+      "content": "# Neighborhood Planning Units\n## Atlanta is a city of neighborhoods\nOur city's strong neighborhood identity is part of what makes Atlanta so special. Neighborhoods are the stage of daily life and connect us to our history, our local amenities, and of course, our neighbors! Atlanta is comprised of over 240 unique neighborhoods, which are grouped in to 25 Neighborhood Planning Units, or NPUs."
+    }
+  ],
+  "live": false,
+  "live_note": "Live search unavailable",
+  "calendly": "https://calendly.com/REPLACE-WITH-SONA-FLORA-LINK",
+  "garden_library": "https://REPLACE-WITH-GARDEN-LIBRARY-LINK",
+  "disclaimer": "SONA SCAN is a starting point, not legal, zoning or financial advice. Scores come from a simple rules table, not an inspection. Confirm what the city allows with the office named before you make plans or spend money."
+}

@@ -5,3 +5,6 @@ __pycache__/
 .ipynb_checkpoints/
 .tavily/
 .DS_Store
+sona_scan/logs/
+sona_scan/reports/
+sona_scan_ui/node_modules/
